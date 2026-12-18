@@ -1,6 +1,6 @@
 {
   "name": "dpa_ecuador_parroquias",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "generated_utc": "2026-12-18T18:04:38Z",
   "crs": "EPSG:4326",
   "source": "Parroquias urbanas y rurales (1,035) homologadas a DPA INEC + Generadores MGN26 (INEC 2026)",

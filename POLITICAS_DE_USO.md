@@ -1,7 +1,7 @@
 # Políticas de Uso, Atribución y Descargo de Responsabilidad (`dpa_ecuador_parroquias`)
 
 > **Última actualización:** Diciembre 2026  
-> **Versión del paquete:** `1.0.0`
+> **Versión del paquete:** `1.1.2`
 
 ---
 
