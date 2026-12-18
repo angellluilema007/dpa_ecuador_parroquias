@@ -1,4 +1,4 @@
-"""Cliente estándar para cargar las 1,030 Parroquias de Ecuador desde GitHub
+"""Cliente estándar para cargar las 1,035 Parroquias de Ecuador desde GitHub
 (con caché local automática) o desde disco local, filtrando por provincia o cantón.
 """
 
@@ -59,7 +59,7 @@ class ZonaParroquial:
     def listar_parroquias(self) -> pd.DataFrame:
         cols = [
             c for c in [
-                "DPA_CANTON", "DPA_DESCAN", "DPA_PARROQ", "DPA_DESPAR",
+                "DPA_CANTON", "DPA_DESCAN", "DPA_PARROQ", "DPA_DESPAR", "TIPO",
                 "POB_MGN26", "VIV_MGN26", "CENT_POB", "PCT_GEN_OI", "AREA_KM2",
             ] if c in self.parroquias.columns
         ]
@@ -149,6 +149,7 @@ class ParroquiasGISClient:
         provincia: Optional[str] = None,
         canton: Optional[str] = None,
         parroquia: Optional[str] = None,
+        tipo: Optional[str] = None,
         crs: Optional[int | str] = None,
     ) -> gpd.GeoDataFrame:
         gdf = gpd.read_file(self.layer_path())
@@ -164,6 +165,8 @@ class ParroquiasGISClient:
             q = _norm(parroquia)
             mask = (gdf["DPA_PARROQ"] == q.zfill(6)) | (gdf["DPA_DESPAR"].map(_norm) == q)
             gdf = gdf[mask].copy()
+        if tipo and "TIPO" in gdf.columns:
+            gdf = gdf[gdf["TIPO"].map(_norm) == _norm(tipo)].copy()
         if crs:
             gdf = gdf.to_crs(crs)
         return gdf.sort_values(["DPA_PROVIN", "DPA_CANTON", "DPA_PARROQ", "DPA_DESPAR"]).reset_index(drop=True)
@@ -215,13 +218,14 @@ def cargar_parroquias(
     provincia: Optional[str] = None,
     canton: Optional[str] = None,
     parroquia: Optional[str] = None,
+    tipo: Optional[str] = None,
     crs: Optional[int | str] = None,
     repo: Optional[str] = None,
     branch: str = "main",
     local_dir: Optional[str | Path] = None,
 ) -> gpd.GeoDataFrame:
     return ParroquiasGISClient(repo=repo, branch=branch, local_dir=local_dir).parroquias(
-        provincia=provincia, canton=canton, parroquia=parroquia, crs=crs
+        provincia=provincia, canton=canton, parroquia=parroquia, tipo=tipo, crs=crs
     )
 
 

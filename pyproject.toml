@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dpa-ecuador-parroquias"
-version = "1.0.0"
-description = "Librería estándar de Parroquias de Ecuador (1,030 parroquias homologadas a DPA INEC + Generadores MGN26) para QGIS y aplicaciones de escritorio."
+version = "1.1.0"
+description = "Librería estándar de Parroquias Urbanas y Rurales de Ecuador (1,035 parroquias homologadas a DPA INEC + Generadores MGN26) para QGIS y aplicaciones de escritorio."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"

@@ -1,6 +1,6 @@
 # DPA Ecuador - Parroquias
 
-Paquete Python y conjunto de datos geoespaciales con las **1.030 parroquias del Ecuador**, homologadas a la División Político-Administrativa (DPA) del INEC y complementadas con métricas censales MGN26.
+Paquete Python y conjunto de datos geoespaciales con las **1.035 parroquias urbanas y rurales del Ecuador**, homologadas a la División Político-Administrativa (DPA) del INEC y complementadas con métricas censales MGN26.
 
 [![Python](https://img.shields.io/badge/python-%3E%3D3.9-blue.svg)](https://www.python.org/)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](./LICENSE)
@@ -10,10 +10,11 @@ Paquete Python y conjunto de datos geoespaciales con las **1.030 parroquias del 
 
 ## Contenido
 
-- 1.030 registros parroquiales.
+- 1.035 registros parroquiales (clasificados en `TIPO`: `URBANA` y `RURAL`).
 - Geometrías en formato **FlatGeobuf**.
 - Sistema de referencia `EPSG:4326`.
 - Filtros por provincia, cantón y parroquia.
+- Clasificación y filtro de parroquias urbanas y rurales mediante el campo `TIPO`.
 - Métricas censales MGN26.
 - Exportación directa a GeoPackage para QGIS.
 - Caché local automática para uso sin conexión.
@@ -88,6 +89,13 @@ zona = gis.parroquias(
 
 Los filtros aceptan nombres o códigos DPA. La comparación no distingue mayúsculas, minúsculas ni tildes.
 
+Para filtrar por clasificación:
+
+```python
+parroquias_urbanas = gis.parroquias(tipo="URBANA")
+parroquias_rurales = gis.parroquias(tipo="RURAL")
+```
+
 ### Exportar a GeoPackage
 
 ```python
@@ -115,6 +123,7 @@ gdf = cargar_parroquias(
     provincia="Nombre de provincia",
     canton="Nombre del canton",
     parroquia="Nombre de parroquia",
+    tipo="URBANA",
     repo="angellluilema007/dpa_ecuador_parroquias",
 )
 ```
@@ -174,6 +183,7 @@ Campos incluidos:
 | `DPA_PROVIN`, `DPA_DESPRO` | Código y nombre de la provincia. |
 | `DPA_CANTON`, `DPA_DESCAN` | Código y nombre del cantón. |
 | `DPA_PARROQ`, `DPA_DESPAR` | Código y nombre de la parroquia. |
+| `TIPO` | Clasificación urbana o rural (`URBANA` / `RURAL`). |
 | `REGION` | Región geográfica. |
 | `AREA_KM2` | Área aproximada en kilómetros cuadrados. |
 | `POB_MGN26` | Población MGN26. |

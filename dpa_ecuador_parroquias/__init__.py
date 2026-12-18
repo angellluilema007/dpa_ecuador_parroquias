@@ -1,4 +1,4 @@
-"""dpa_ecuador_parroquias — Librería estándar de Parroquias de Ecuador (1,030).
+"""dpa_ecuador_parroquias — Librería estándar de Parroquias de Ecuador (1,035).
 
 Flujo principal:
     from dpa_ecuador_parroquias import ParroquiasGISClient

@@ -6,7 +6,7 @@
 ---
 
 ## 1. Objeto y alcance
-El repositorio **`dpa_ecuador_parroquias`** provee una librería geoespacial estandarizada de las **1,030 parroquias del Ecuador** (`EPSG:4326`), homologadas con códigos DPA del INEC y métricas censales de generación de viajes del Marco Geoestadístico Nacional (`MGN26`), para consumo en **QGIS** y **aplicaciones de escritorio / Python**.
+El repositorio **`dpa_ecuador_parroquias`** provee una librería geoespacial estandarizada de las **1,035 parroquias urbanas y rurales del Ecuador** (`EPSG:4326`), homologadas con códigos DPA del INEC y métricas censales de generación de viajes del Marco Geoestadístico Nacional (`MGN26`), para consumo en **QGIS** y **aplicaciones de escritorio / Python**.
 
 ---
 

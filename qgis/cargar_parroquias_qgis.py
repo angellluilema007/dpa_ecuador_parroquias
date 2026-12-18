@@ -30,14 +30,18 @@ eleccion, ok = QInputDialog.getItem(
 
 if ok and eleccion:
     cod, nombre = eleccion.split(" - ", 1)
-    lyr = QgsVectorLayer(URL_PARROQUIAS, f"{cod}_{nombre}_Parroquias", "ogr")
-    lyr.setSubsetString(f"\"DPA_PROVIN\" = '{cod}'")
+    lyr_urb = QgsVectorLayer(URL_PARROQUIAS, f"{cod}_{nombre}_Parroquias_Urbanas", "ogr")
+    lyr_rur = QgsVectorLayer(URL_PARROQUIAS, f"{cod}_{nombre}_Parroquias_Rurales", "ogr")
+    lyr_urb.setSubsetString(f"\"DPA_PROVIN\" = '{cod}' AND \"TIPO\" = 'URBANA'")
+    lyr_rur.setSubsetString(f"\"DPA_PROVIN\" = '{cod}' AND \"TIPO\" = 'RURAL'")
 
     project = QgsProject.instance()
     root = project.layerTreeRoot()
     grupo = root.addGroup(f"Parroquias: {cod} - {nombre}")
-    project.addMapLayer(lyr, False)
-    grupo.addLayer(lyr)
+    project.addMapLayer(lyr_urb, False)
+    project.addMapLayer(lyr_rur, False)
+    grupo.addLayer(lyr_urb)
+    grupo.addLayer(lyr_rur)
 
-    iface.setActiveLayer(lyr)
+    iface.setActiveLayer(lyr_rur)
     iface.zoomToActiveLayer()

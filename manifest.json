@@ -1,15 +1,15 @@
 {
   "name": "dpa_ecuador_parroquias",
-  "version": "1.0.0",
-  "generated_utc": "2026-12-18T16:40:07Z",
+  "version": "1.1.0",
+  "generated_utc": "2026-12-18T18:04:38Z",
   "crs": "EPSG:4326",
-  "source": "Parroquias (1,030) homologadas a DPA INEC + Generadores MGN26 (INEC 2026)",
+  "source": "Parroquias urbanas y rurales (1,035) homologadas a DPA INEC + Generadores MGN26 (INEC 2026)",
   "layers": {
     "parroquias": {
       "format": "FlatGeobuf",
       "path": "data/parroquias.fgb",
       "crs": "EPSG:4326",
-      "features": 1030,
+      "features": 1035,
       "columns": [
         "DPA_PROVIN",
         "DPA_DESPRO",
@@ -17,6 +17,7 @@
         "DPA_DESCAN",
         "DPA_PARROQ",
         "DPA_DESPAR",
+        "TIPO",
         "REGION",
         "AREA_KM2",
         "POB_MGN26",
@@ -30,9 +31,9 @@
         "PCT_POB_CN",
         "PCT_GEN_OI"
       ],
-      "size_bytes": 13777856,
-      "size_mb": 13.14,
-      "sha256": "0d7956dafe8a3358fe026f34d2db38dd20abc1c9b62a556264e4286d36afe9c6"
+      "size_bytes": 13868264,
+      "size_mb": 13.226,
+      "sha256": "35f4cdc39ed8148768b6d72d7a3f77f43df87939ddc71e6c732b86553fcf1323"
     }
   }
 }
