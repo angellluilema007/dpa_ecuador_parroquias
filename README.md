@@ -53,35 +53,36 @@ print(parroquias.crs)
 ### Seleccionar una provincia
 
 ```python
-chimborazo = gis.seleccionar_provincia("Chimborazo")
+provincia = gis.seleccionar_provincia("Nombre de provincia")
 
-print(chimborazo.resumen())
-print(chimborazo.listar_parroquias())
+print(provincia.resumen())
+print(provincia.listar_parroquias())
 ```
 
 Para reproyectar al sistema de referencia deseado:
 
 ```python
-chimborazo = gis.seleccionar_provincia("Chimborazo", crs=32717)
+provincia = gis.seleccionar_provincia("Nombre de provincia", crs=32717)
 ```
 
 ### Seleccionar un cantón
 
 ```python
-guamote = gis.seleccionar_canton(
-    "Guamote",
-    provincia="Chimborazo",
+canton = gis.seleccionar_canton(
+    "Nombre del canton",
+    provincia="Nombre de provincia",
 )
 
-print(guamote.resumen())
+print(canton.resumen())
 ```
 
 ### Filtrar por parroquia
 
 ```python
 zona = gis.parroquias(
-    provincia="Chimborazo",
-    canton="Guamote",
+    provincia="Nombre de provincia",
+    canton="Nombre del canton",
+    parroquia="Nombre de parroquia",
 )
 ```
 
@@ -90,8 +91,8 @@ Los filtros aceptan nombres o códigos DPA. La comparación no distingue mayúsc
 ### Exportar a GeoPackage
 
 ```python
-chimborazo.guardar_gpkg("chimborazo.gpkg")
-guamote.guardar_gpkg("guamote.gpkg")
+provincia.guardar_gpkg("provincia.gpkg")
+canton.guardar_gpkg("canton.gpkg")
 ```
 
 ## API disponible
@@ -111,8 +112,9 @@ Ejemplo mediante las funciones directas:
 from dpa_ecuador_parroquias import cargar_parroquias
 
 gdf = cargar_parroquias(
-    provincia="Chimborazo",
-    canton="Guamote",
+    provincia="Nombre de provincia",
+    canton="Nombre del canton",
+    parroquia="Nombre de parroquia",
     repo="angellluilema007/dpa_ecuador_parroquias",
 )
 ```
