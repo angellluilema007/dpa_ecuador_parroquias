@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dpa-ecuador-parroquias"
+version = "1.0.0"
+description = "Librería estándar de Parroquias de Ecuador (1,030 parroquias homologadas a DPA INEC + Generadores MGN26) para QGIS y aplicaciones de escritorio."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "geopandas>=0.14",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dpa_ecuador_parroquias*"]

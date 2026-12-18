@@ -1,0 +1,19 @@
+<!DOCTYPE qgis-layer-definition>
+<qlr>
+  <layer-tree-group name="Ecuador Parroquias (GitHub Online)" expanded="1" checked="Qt::Checked">
+    <layer-tree-layer id="ecuador_parroquias_online" name="Ecuador — Parroquias (1,030)" checked="Qt::Checked" providerKey="ogr" source="/vsicurl/https://raw.githubusercontent.com/angellluilema007/dpa_ecuador_parroquias/main/data/parroquias.fgb"/>
+  </layer-tree-group>
+  <maplayers>
+    <maplayer type="vector" geometry="Polygon" autoRefreshEnabled="0">
+      <id>ecuador_parroquias_online</id>
+      <datasource>/vsicurl/https://raw.githubusercontent.com/angellluilema007/dpa_ecuador_parroquias/main/data/parroquias.fgb</datasource>
+      <layername>Ecuador — Parroquias (1,030)</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:4326</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+  </maplayers>
+</qlr>
