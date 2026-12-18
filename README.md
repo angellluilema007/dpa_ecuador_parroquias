@@ -1,84 +1,219 @@
-# `dpa_ecuador_parroquias` — Librería Estándar de Parroquias de Ecuador (`13.14 MB`)
+# DPA Ecuador - Parroquias
 
-Paquete independiente y liviano listo para **GitHub** con las **1,030 parroquias del Ecuador** (`EPSG:4326`), homologadas a la División Político-Administrativa (`DPA`) del INEC + métricas censales **MGN26** (población, viviendas, centros poblados, edificaciones y peso de generación $O_i$).
+Paquete Python y conjunto de datos geoespaciales con las **1.030 parroquias del Ecuador**, homologadas a la División Político-Administrativa (DPA) del INEC y complementadas con métricas censales MGN26.
 
----
-
-## 1. Estructura del repositorio (`~13.2 MB`)
-
-```text
-dpa_ecuador_parroquias/
-├── data/
-│   └── parroquias.fgb                     # 13.14 MB (1,030 parroquias, EPSG:4326)
-├── dpa_ecuador_parroquias/                # Librería Python (online + caché offline)
-│   ├── __init__.py
-│   └── client.py
-├── qgis/
-│   ├── Ecuador_Parroquias_Online.qlr      # Carga las 1,030 parroquias en 1 clic
-│   └── cargar_parroquias_qgis.py          # Selector desplegable por provincia en QGIS
-├── manifest.json                          # Catálogo con versión y SHA-256
-├── pyproject.toml                         # Instalable vía pip desde GitHub
-├── LICENSE                                # Licencia MIT
-├── POLITICAS_DE_USO.md                    # Políticas de uso y atribución
-├── .gitignore
-└── README.md
-```
+[![Python](https://img.shields.io/badge/python-%3E%3D3.9-blue.svg)](https://www.python.org/)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](./LICENSE)
+[![Datos EPSG:4326](https://img.shields.io/badge/CRS-EPSG%3A4326-orange.svg)](./manifest.json)
 
 ---
 
-## 2. Atributos incluidos (`18` campos)
-`DPA_PROVIN`, `DPA_DESPRO`, `DPA_CANTON`, `DPA_DESCAN`, `DPA_PARROQ`, `DPA_DESPAR`, `REGION`, `AREA_KM2`, `POB_MGN26`, `VIV_MGN26`, `CELD_POB`, `CENT_POB`, `LOC_PRINC`, `AREAS_AMZ`, `EDIF_RES`, `DENS_KM2`, `PCT_POB_CN`, `PCT_GEN_OI`.
+## Contenido
 
----
+- 1.030 registros parroquiales.
+- Geometrías en formato **FlatGeobuf**.
+- Sistema de referencia `EPSG:4326`.
+- Filtros por provincia, cantón y parroquia.
+- Métricas censales MGN26.
+- Exportación directa a GeoPackage para QGIS.
+- Caché local automática para uso sin conexión.
 
-## 3. Subir a GitHub
+## Instalación
 
-```bash
-cd "10.- ecuador-dpa-gis/dpa_ecuador_parroquias"
-git init
-git add .
-git commit -m "v1.0.0: Librería estándar dpa_ecuador_parroquias (1,030 parroquias)"
-git branch -M main
-git remote add origin https://github.com/angellluilema007/dpa_ecuador_parroquias.git
-git push -u origin main
-```
-
----
-
-## 4. Usar en tu App de Escritorio (Python)
+Instale el paquete directamente desde GitHub:
 
 ```bash
 pip install "git+https://github.com/angellluilema007/dpa_ecuador_parroquias.git"
 ```
 
+Para actualizar una instalación existente:
+
+```bash
+pip install --upgrade --force-reinstall "git+https://github.com/angellluilema007/dpa_ecuador_parroquias.git"
+```
+
+## Uso básico
+
 ```python
 from dpa_ecuador_parroquias import ParroquiasGISClient
 
-gis = ParroquiasGISClient(repo="angellluilema007/dpa_ecuador_parroquias")
-
-# Escoger todas las parroquias de una provincia
-zona = gis.seleccionar_provincia("Chimborazo", crs=32717)
-print(zona.resumen())
-
-# Escoger las parroquias de un cantón específico (ej. Guamote)
-guamote = gis.seleccionar_canton("Guamote", provincia="Chimborazo")
-print(guamote.listar_parroquias())
+gis = ParroquiasGISClient(
+    repo="angellluilema007/dpa_ecuador_parroquias",
+)
 ```
 
----
+### Cargar todas las parroquias
 
-## 5. Usar en QGIS (en línea)
+```python
+parroquias = gis.parroquias()
+print(parroquias.shape)
+print(parroquias.crs)
+```
 
-- **Escoger 1 provincia como grupo:** en Consola de Python de QGIS (`Ctrl+Alt+P`), ejecuta:
+### Seleccionar una provincia
+
+```python
+chimborazo = gis.seleccionar_provincia("Chimborazo")
+
+print(chimborazo.resumen())
+print(chimborazo.listar_parroquias())
+```
+
+Para reproyectar al sistema de referencia deseado:
+
+```python
+chimborazo = gis.seleccionar_provincia("Chimborazo", crs=32717)
+```
+
+### Seleccionar un cantón
+
+```python
+guamote = gis.seleccionar_canton(
+    "Guamote",
+    provincia="Chimborazo",
+)
+
+print(guamote.resumen())
+```
+
+### Filtrar por parroquia
+
+```python
+zona = gis.parroquias(
+    provincia="Chimborazo",
+    canton="Guamote",
+)
+```
+
+Los filtros aceptan nombres o códigos DPA. La comparación no distingue mayúsculas, minúsculas ni tildes.
+
+### Exportar a GeoPackage
+
+```python
+chimborazo.guardar_gpkg("chimborazo.gpkg")
+guamote.guardar_gpkg("guamote.gpkg")
+```
+
+## API disponible
+
+| Objeto o función | Descripción |
+|---|---|
+| `ParroquiasGISClient` | Cliente principal para descargar, filtrar y guardar datos. |
+| `ZonaParroquial` | Resultado filtrado con resumen, listado y exportación. |
+| `cargar_parroquias()` | Carga el GeoDataFrame completo o filtrado. |
+| `seleccionar_provincia()` | Devuelve una provincia como `ZonaParroquial`. |
+| `seleccionar_canton()` | Devuelve un cantón como `ZonaParroquial`. |
+| `obtener_manifest()` | Obtiene el manifiesto del conjunto de datos. |
+
+Ejemplo mediante las funciones directas:
+
+```python
+from dpa_ecuador_parroquias import cargar_parroquias
+
+gdf = cargar_parroquias(
+    provincia="Chimborazo",
+    canton="Guamote",
+    repo="angellluilema007/dpa_ecuador_parroquias",
+)
+```
+
+## Uso local sin descarga de datos
+
+Al instalar el paquete incluido en este repositorio, el cliente detecta automáticamente los archivos locales. Si se utiliza una copia fuera del paquete, puede indicar su ubicación:
+
+```python
+gis = ParroquiasGISClient(local_dir="./dpa_ecuador_parroquias")
+```
+
+Los datos descargados desde GitHub se guardan automáticamente en:
+
+```text
+~/.cache/dpa_ecuador_parroquias/
+```
+
+## Uso en QGIS
+
+### Carga directa
+
+Puede abrir la capa mediante la dirección HTTP(S):
+
+```text
+https://raw.githubusercontent.com/angellluilema007/dpa_ecuador_parroquias/main/data/parroquias.fgb
+```
+
+En QGIS:
+
+1. Abra **Capa > Agregar capa > Agregar capa vectorial**.
+2. Seleccione el protocolo **HTTP(S)/OGC API - Recursos**.
+3. Pegue la URL anterior.
+4. Pulse **Agregar**.
+
+### Selector por provincia
+
+Abra la consola de Python de QGIS con `Ctrl+Alt+P` y ejecute:
+
 ```python
 import urllib.request
-exec(urllib.request.urlopen("https://raw.githubusercontent.com/angellluilema007/dpa_ecuador_parroquias/main/qgis/cargar_parroquias_qgis.py").read().decode("utf-8"))
+
+url = "https://raw.githubusercontent.com/angellluilema007/dpa_ecuador_parroquias/main/qgis/cargar_parroquias_qgis.py"
+exec(urllib.request.urlopen(url).read().decode("utf-8"))
 ```
-- **Por URL directa (`Protocolo: HTTP(S)`):**
-  `https://raw.githubusercontent.com/angellluilema007/dpa_ecuador_parroquias/main/data/parroquias.fgb`
 
----
+También puede descargar el proyecto QGIS disponible en `qgis/Ecuador_Parroquias_Online.qlr`.
 
-## 6. Licencia y Políticas de Uso
-- **Licencia:** [MIT License](./LICENSE)
-- **Políticas de uso y atribución (INEC / OSM ODbL):** [POLITICAS_DE_USO.md](./POLITICAS_DE_USO.md)
+## Datos y atributos
+
+El archivo principal es [data/parroquias.fgb](./data/parroquias.fgb). Su catálogo técnico está definido en [manifest.json](./manifest.json).
+
+Campos incluidos:
+
+| Campo | Descripción |
+|---|---|
+| `DPA_PROVIN`, `DPA_DESPRO` | Código y nombre de la provincia. |
+| `DPA_CANTON`, `DPA_DESCAN` | Código y nombre del cantón. |
+| `DPA_PARROQ`, `DPA_DESPAR` | Código y nombre de la parroquia. |
+| `REGION` | Región geográfica. |
+| `AREA_KM2` | Área aproximada en kilómetros cuadrados. |
+| `POB_MGN26` | Población MGN26. |
+| `VIV_MGN26` | Viviendas MGN26. |
+| `CELD_POB` | Celdas de población. |
+| `CENT_POB` | Centros poblados. |
+| `LOC_PRINC` | Localidades principales. |
+| `AREAS_AMZ` | Áreas amazónicas. |
+| `EDIF_RES` | Edificaciones residenciales. |
+| `DENS_KM2` | Densidad por kilómetro cuadrado. |
+| `PCT_POB_CN` | Porcentaje de población censal. |
+| `PCT_GEN_OI` | Peso de generación $O_i$. |
+
+## Estructura del proyecto
+
+```text
+dpa_ecuador_parroquias/
+├── data/
+│   └── parroquias.fgb
+├── dpa_ecuador_parroquias/
+│   ├── __init__.py
+│   └── client.py
+├── qgis/
+│   ├── Ecuador_Parroquias_Online.qlr
+│   └── cargar_parroquias_qgis.py
+├── manifest.json
+├── pyproject.toml
+├── LICENSE
+├── POLITICAS_DE_USO.md
+└── README.md
+```
+
+## Requisitos
+
+- Python 3.9 o superior.
+- GeoPandas 0.14 o superior.
+- Conexión a Internet para usar el modo de descarga remota la primera vez.
+
+## Fuente y atribución
+
+Los datos están homologados con la División Político-Administrativa del INEC y complementados con información MGN26. Consulte las condiciones completas de uso en [POLITICAS_DE_USO.md](./POLITICAS_DE_USO.md).
+
+## Licencia
+
+Este proyecto se distribuye bajo la [Licencia MIT](./LICENSE).
